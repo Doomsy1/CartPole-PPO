@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="Basic">
+    <link name="slider_base">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <mass value="0.001" />
+            <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="0.0" ixz="0.0" />
+        </inertial>
+    </link>
+    <link name="Cart">
+        <inertial>
+            <origin xyz="0.0016063038231380038 -4.040780187376071e-10 0.041264996973455904" rpy="0.0 -0.0 0.0" />
+            <mass value="54.251614779906056" />
+            <inertia ixx="5.0295240392563105" iyy="5.034528865439758" izz="8.712875006029815" ixy="1.0905492251059386e-09" iyz="6.505950713233476e-10" ixz="-0.050878589908146685" />
+        </inertial>
+        <visual name="Cart_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/Cart.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </visual>
+        <collision name="Cart_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/Cart.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <surface>
+                <friction>
+                    <ode mu="0.8" mu2="0.8"/>
+                </friction>
+            </surface>
+        </collision>
+    </link>
+    <link name="Pole">
+        <inertial>
+            <origin xyz="-0.49822257392154 3.511804620631514e-18 0.029598511529808254" rpy="0.0 -0.0 0.0" />
+            <mass value="10.165049284025391" />
+            <inertia ixx="0.0020850358598744944" iyy="0.89957274600778" izz="0.8995154588842134" ixy="7.774033052369825e-19" iyz="-1.4332201731145775e-20" ixz="0.002029261809233199" />
+        </inertial>
+        <visual name="Pole_visual">
+            <origin xyz="-1.16 0.0 0.03" rpy="-0.0 1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="meshes/Pole.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </visual>
+        <collision name="Pole_collision">
+            <origin xyz="-1.16 0.0 0.03" rpy="-0.0 1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="meshes/Pole.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <surface>
+                <friction>
+                    <ode mu="0.5" mu2="0.5"/>
+                </friction>
+            </surface>
+        </collision>
+    </link>
+    <joint name="world_slider" type="prismatic">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+        <parent link="slider_base" />
+        <child link="Cart" />
+        <axis xyz="0.0 1.0 0.0" />
+        <limit effort="2000.0" velocity="20.0" />
+        <dynamics damping="0.05" friction="0.05" />
+    </joint>
+    <joint name="Cart_Revolute-14" type="continuous">
+        <origin xyz="0.03 0.0 1.16" rpy="-0.0 -1.5707963267948966 0" />
+        <parent link="Cart" />
+        <child link="Pole" />
+        <axis xyz="0.0 0.0 1.0" />
+        <dynamics damping="0.01" friction="0.02"/>
+    </joint>
+</robot>
