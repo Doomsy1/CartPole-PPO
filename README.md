@@ -30,9 +30,13 @@ python evaluate.py
 
 Keyboard controls: `r` (reset), `l` (reload model), `t` (toggle auto-reset), `y` (select model)
 
-Configuration can be modified in `config.py`. Trained models are saved to `models/`.
+Configuration can be modified in `config.py`. Trained models are saved to `models/`, which is not bundled with the repo. Run `python train.py` to produce a model before running `python evaluate.py`.
 
 ## Project Files
 
 - `cartpole_3d_env.py`: Custom Gymnasium environment implementing the 3D CartPole physics simulation using PyBullet.
-- `cartpole_3d/`: Contains URDF files and meshes for the 3D physics model. See `cartpole_3d/README.md` for URDF modification notes.
+- `cartpole_3d/`: Contains URDF files and meshes for the 3D physics model.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
